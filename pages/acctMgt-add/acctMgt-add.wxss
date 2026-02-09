@@ -1,0 +1,179 @@
+
+.add-page-container {
+  background-color: #f5f7fa;
+  min-height: 100vh;
+  padding: 20rpx 30rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-scroll-view {
+  flex: 1;
+  background-color: #fff;
+  border-radius: 20rpx;
+  padding: 0 30rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.03);
+}
+
+.form-group {
+  padding: 40rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+  position: relative;
+}
+
+.form-label {
+  display: block;
+  font-size: 32rpx;
+  color: #333;
+  font-weight: 500;
+  margin-bottom: 25rpx;
+  position: relative;
+  padding-left: 20rpx;
+}
+
+.form-label::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8rpx;
+  height: 32rpx;
+  background-color: #07C160;
+  border-radius: 4rpx;
+}
+
+.form-label.required::after {
+  content: "*";
+  color: #f44336;
+  margin-left: 8rpx;
+  font-size: 36rpx;
+}
+
+.form-input {
+  height: 90rpx;
+  font-size: 32rpx;
+  background-color: #f8f9fa;
+  border-radius: 16rpx;
+  padding: 0 30rpx;
+  transition: all 0.3s;
+  border: 2rpx solid #e5e7eb;
+}
+
+.form-input:focus {
+  border-color: #07C160;
+  background-color: #fff;
+  box-shadow: 0 0 0 4rpx rgba(7, 193, 96, 0.1);
+}
+
+.password-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-input {
+  flex: 1;
+  padding-right: 100rpx;
+}
+
+.password-toggle-icon {
+  position: absolute;
+  right: 30rpx;
+  width: 48rpx;
+  height: 48rpx;
+  opacity: 0.7;
+}
+
+.form-textarea {
+  min-height: 180rpx;
+  padding: 25rpx 30rpx;
+  font-size: 32rpx;
+  background-color: #f8f9fa;
+  border-radius: 16rpx;
+  border: 2rpx solid #e5e7eb;
+  transition: all 0.3s;
+}
+
+.form-textarea:focus {
+  border-color: #07C160;
+  background-color: #fff;
+  box-shadow: 0 0 0 4rpx rgba(7, 193, 96, 0.1);
+}
+
+.form-picker {
+  background-color: #f8f9fa;
+  border-radius: 16rpx;
+  height: 90rpx;
+  display: flex;
+  align-items: center;
+  padding: 0 30rpx;
+  border: 2rpx solid #e5e7eb;
+}
+
+.picker-display {
+  flex: 1;
+  font-size: 32rpx;
+  color: #333;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dropdown-arrow {
+  color: #999;
+  font-size: 24rpx;
+  margin-left: 10rpx;
+  transform: scaleY(0.7);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: space-between;
+  margin: 20rpx -30rpx 30rpx; /* 负边距抵消容器的padding */
+  padding: 0 30rpx; /* 与.add-page-container相同的padding */
+  width: calc(100% + 60rpx); /* 抵消两边的padding */
+  box-sizing: border-box;
+  gap: 30rpx;
+}
+
+.btn {
+  flex: 1;
+  height: 90rpx;
+  border-radius: 25rpx;
+  font-size: 36rpx;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+}
+
+.cancel-btn {
+  background-color: transparent;
+  color: #666;
+  border: 2rpx solid #ddd;
+}
+
+.cancel-btn:active {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.save-btn {
+  background: linear-gradient(135deg, #07C160, #05a455);
+  color: #fff;
+  box-shadow: 0 6rpx 16rpx rgba(7, 193, 96, 0.25);
+}
+
+.save-btn:active {
+  opacity: 0.9;
+  transform: translateY(2rpx);
+  box-shadow: 0 4rpx 8rpx rgba(7, 193, 96, 0.2);
+}
+
+/* 占位符样式 */
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: #bbb;
+  font-size: 30rpx;
+}

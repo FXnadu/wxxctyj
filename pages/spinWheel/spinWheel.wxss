@@ -1,0 +1,129 @@
+/* miniprogram/pages/index/index.wxss */
+.container {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lottery-box {
+  width: 90%;
+  height: 150px;
+  margin: 10px 0 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  transition: background-color 0.3s;
+  background-color: #1E90FF;
+}
+
+.lottery-result {
+  font-size: 24px;
+  font-weight: bold;
+  color: white;
+  text-align: center;
+  padding: 10px;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+  margin-bottom: 15px;
+  color: #666;
+  font-size: 14px;
+}
+
+.actions {
+  width: 100%;
+  margin: 20px 0;
+  display: flex;
+  justify-content: space-between;
+}
+
+.actions button {
+  width: 48%;
+  border-radius: 8px;
+}
+
+.input-area {
+  display: flex;
+  width: 100%;
+  margin-bottom: 20px;
+  align-items: center;
+  gap: 10px;
+}
+
+.input-area input {
+  flex: 1;
+  height: 40px; /* 固定高度与按钮一致 */
+  padding: 0 15px; /* 调整padding为上下0，左右15px */
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  background: #f8f8f8;
+  font-size: 14px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  line-height: 40px; /* 确保文字垂直居中 */
+  box-sizing: border-box; /* 包含padding和border */
+}
+
+.input-area button {
+  background: #07C160;
+  color: white;
+  border-radius: 8px;
+  padding: 0 20px;
+  height: 40px;
+  line-height: 40px; /* 确保文字垂直居中 */
+  box-shadow: 0 2px 6px rgba(7,193,96,0.3);
+  border: none; /* 移除默认边框 */
+  font-size: 14px; /* 与输入框字体大小一致 */
+  box-sizing: border-box;
+}
+
+/* 项目列表的样式 */
+.options-list {
+  width: 100%;
+  border-top: 1px solid #f0f0f0;
+  padding-top: 15px;
+}
+
+.option-item {
+  position: relative; /* 为绝对定位子元素提供参照 */
+  padding: 12px 40px 12px 15px; /* 右侧留出按钮空间 */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  background: white;
+  border: 1px solid #f0f0f0;
+}
+
+.option-item text {
+  flex: 1;
+  font-size: 15px;
+  color: #333;
+  margin-right: 12px;
+  white-space: nowrap; /* 不换行 */
+  overflow: hidden; /* 超出隐藏 */
+  text-overflow: ellipsis; /* 显示省略号 */
+  padding-right: 10px; /* 避免文字紧贴按钮 */
+}
+
+.option-item button {
+  background: transparent;
+  color: #FF3B30;
+  border: none;
+  font-size: 26px;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+

@@ -1,0 +1,42 @@
+<view class="container">
+  <form bindsubmit="submitForm">
+    <view class="form-item">
+      <text class="label">资产名称</text>
+      <input name="name" placeholder="请输入资产名称" />
+    </view>
+    
+    <view class="form-item">
+      <text class="label">购买价格</text>
+      <input name="price" type="digit" placeholder="请输入购买价格" />
+    </view>
+    
+    <view class="form-item">
+      <text class="label">购买日期</text>
+      <picker name="purchaseDate" mode="date" fields="day" bindchange="bindPurchaseDateChange" start="2000-01-01" end="{{currentDate}}">
+        <view class="picker">{{purchaseDate || '请选择购买日期'}}</view>
+      </picker>
+    </view>
+    
+    <view class="form-item">
+      <text class="label">资产图片</text>
+      <button bindtap="chooseImage" size="mini" type="default">选择图片</button>
+      <image wx:if="{{tempImagePath}}" src="{{tempImagePath}}" mode="aspectFit" style="width: 100px; height: 100px; margin-top: 10px;"></image>
+    </view>
+    
+    <view class="form-item">
+      <text class="label">状态</text>
+      <picker name="status" mode="selector" range="{{statusList}}" range-key="name" bindchange="bindStatusChange" value="{{statusIndex}}">
+        <view class="picker">{{statusList[statusIndex].name}}</view>
+      </picker>
+    </view>
+    
+    <view class="form-item">
+      <text class="label">停用日期</text>
+      <picker name="stopDate" mode="date" fields="day" bindchange="bindStopDateChange" start="{{purchaseDate}}" end="{{currentDate}}">
+        <view class="picker">{{stopDate || '请选择停用日期'}}</view>
+      </picker>
+    </view>
+    
+    <button form-type="submit" type="primary" class="submit-btn">保存</button>
+  </form>
+</view>

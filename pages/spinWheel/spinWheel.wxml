@@ -1,0 +1,36 @@
+<view class="container">
+  <!-- <view class="title">抽奖结果</view> -->
+  
+  <view class="lottery-box" style="background-color: {{currentColor}};">
+    <view class="lottery-result" animation="{{animationData}}">
+      {{isRolling ? rollingText : (result || '点击按钮开始抽奖')}}
+    </view>
+  </view>
+
+  <view class="stats">
+    <view>选项总数: {{options.length}}</view>
+    <view>抽奖次数: {{totalCount}}</view>
+  </view>
+
+  <view class="actions">
+    <button bindtap="startLottery" disabled="{{options.length === 0 || isRolling}}" type="primary">
+      {{isRolling ? '抽奖中...' : '开始抽奖'}}
+    </button>
+    <button bindtap="navigateToHistory" type="default">历史与统计</button>
+  </view>
+
+  <view class="input-area">
+    <input placeholder="请输入选项" bindinput="inputChange" value="{{inputValue}}"/>
+    <button bindtap="addOption" size="mini">添加</button>
+  </view>
+
+  <view class="options-list">
+    <block wx:for="{{options}}" wx:key="id">
+      <view class="option-item">
+        <text>{{item.text}}</text>
+        <button bindtap="removeOption" data-index="{{index}}" size="mini">×</button>
+        
+      </view>
+    </block>
+  </view>
+</view>

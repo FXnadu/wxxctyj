@@ -1,0 +1,332 @@
+/* 容器样式 */
+.container {
+  min-height: 100vh;
+  background: #f8f8f8;
+  padding: 30rpx;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+/* 卡片样式 */
+.card {
+  position: relative;
+  width: 95%;
+  height: 65vh;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.15);
+  margin: 0 auto;
+}
+
+.card-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.8;
+  z-index: 1;
+}
+
+.card-content {
+  position: relative;
+  z-index: 2;
+  padding: 40rpx;
+  color: #fff;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.2);
+  box-sizing: border-box;
+}
+
+.header {
+  text-align: center;
+}
+
+.title {
+  font-size: 44rpx;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.date {
+  font-size: 28rpx;
+  opacity: 0.9;
+}
+
+.days-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40rpx 0;
+}
+
+.days {
+  font-size: 120rpx;
+  font-weight: bold;
+  line-height: 1.2;
+  background: linear-gradient(135deg, #fff 0%, rgba(255,255,255,0.8) 100%);
+  -webkit-background-clip: text;
+  color: transparent;
+  text-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.2);
+}
+
+.detail {
+  font-size: 32rpx;
+  opacity: 0.9;
+  margin-top: 20rpx;
+}
+
+.info-section {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 16rpx;
+  padding: 20rpx;
+  backdrop-filter: blur(10rpx);
+  border: 1rpx solid rgba(255, 255, 255, 0.2);
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12rpx 20rpx;
+}
+
+.info-item:last-child {
+  border-bottom: none;
+}
+
+.label {
+  font-size: 26rpx;
+  opacity: 0.9;
+}
+
+.tag {
+  font-size: 24rpx;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 6rpx 20rpx;
+  border-radius: 30rpx;
+}
+
+.value {
+  font-size: 26rpx;
+}
+
+/* 操作区域容器 */
+.operations-container {
+  width: 95%;
+  margin: 0 auto;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+/* 模糊度控制区域 */
+.blur-control {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16rpx;
+  padding: 24rpx 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.05);
+  backdrop-filter: blur(10rpx);
+  border: 1rpx solid rgba(255, 255, 255, 0.8);
+}
+
+.blur-control .label {
+  display: block;
+  margin-bottom: 16rpx;
+  color: #333;
+  font-size: 28rpx;
+  font-weight: 500;
+}
+
+/* 操作按钮区域 */
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+/* 置顶按钮样式 */
+.top-btn {
+  border: none;
+  padding: 24rpx 0;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  width: 100%;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.set-top {
+  background: linear-gradient(135deg, #7c73e6 0%, #a18cd1 100%);
+  color: #fff;
+  box-shadow: 0 4rpx 15rpx rgba(124, 115, 230, 0.25);
+}
+
+.cancel-top {
+  background: rgba(255, 255, 255, 0.95);
+  color: #666;
+  border: 1rpx solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.top-btn:active {
+  transform: scale(0.98);
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+/* 删除按钮样式 */
+.delete-btn {
+  background: rgba(255, 255, 255, 0.95);
+  color: #ff4d4f;
+  border: 1rpx solid rgba(255, 77, 79, 0.2);
+  padding: 24rpx 0;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  width: 100%;
+  font-weight: 500;
+  box-shadow: 0 4rpx 12rpx rgba(255, 77, 79, 0.1);
+  transition: all 0.3s ease;
+}
+
+.delete-btn:active {
+  transform: scale(0.98);
+  background: rgba(255, 77, 79, 0.05);
+  box-shadow: 0 2rpx 8rpx rgba(255, 77, 79, 0.08);
+}
+
+/* 导航栏保持原样 */
+.nav-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 88rpx;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30rpx;
+  z-index: 100;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.nav-left, .nav-right {
+  width: 80rpx;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-title {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #333;
+}
+
+/* 置顶指示器样式 */
+.top-indicator {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 30rpx;
+  padding: 8rpx 20rpx;
+  backdrop-filter: blur(5rpx);
+  border: 1rpx solid rgba(255, 255, 255, 0.3);
+}
+
+.status-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: #52c41a; /* 绿色 */
+  margin-right: 8rpx;
+  box-shadow: 0 0 10rpx rgba(82, 196, 26, 0.5);
+}
+
+.top-text {
+  font-size: 24rpx;
+  color: #fff;
+  font-weight: 500;
+}
+
+/* 调整操作按钮布局 */
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  margin-top: 10rpx;
+}
+
+/* 保持原有样式不变 */
+.delete-btn {
+  background: #ff4d4f;
+  color: #fff;
+  border: none;
+  padding: 25rpx 0;
+  border-radius: 12rpx;
+  font-size: 32rpx;
+  width: 100%;
+  box-sizing: border-box;
+  box-shadow: 0 4rpx 12rpx rgba(255, 77, 79, 0.3);
+  transition: all 0.3s ease;
+}
+
+.delete-btn:active {
+  transform: scale(0.98);
+  box-shadow: 0 2rpx 8rpx rgba(255, 77, 79, 0.3);
+}
+
+
+/* 测试样式--待选择 */
+
+/* .top-indicator {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 30rpx;
+  padding: 8rpx 20rpx;
+  backdrop-filter: blur(5rpx);
+  border: 1rpx solid rgba(255, 255, 255, 0.3);
+}
+
+.status-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: #52c41a; 
+  margin-right: 8rpx;
+  box-shadow: 0 0 10rpx rgba(82, 196, 26, 0.5);
+}
+
+.top-text {
+  font-size: 24rpx;
+  color: #fff;
+  font-weight: 500;
+}
+
+.info-section {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 20rpx;
+  padding: 15rpx;
+  margin-top: auto;
+  backdrop-filter: blur(10rpx);
+}
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15rpx 20rpx;
+  border-bottom: 1rpx solid rgba(255, 255, 255, 0.1);
+} */

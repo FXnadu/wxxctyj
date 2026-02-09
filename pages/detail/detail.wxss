@@ -1,0 +1,116 @@
+/* 页面整体样式 */
+page {
+  background-color: #f7f7f7;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+/* 顶部导航栏 */
+.nav-bar {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 30rpx;
+  background: #fff;
+  border-bottom: 1rpx solid #f1f1f1;
+}
+
+.back-btn {
+  font-size: 50rpx;
+  color: #333;
+  margin-right: 20rpx;
+  line-height: 1;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: 500;
+  color: #333;
+}
+
+/* 金额统计 */
+.total-box {
+  background: #fff;
+  padding: 40rpx 30rpx;
+  margin: 20rpx;
+  border-radius: 12rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.02);
+  text-align: center;
+}
+
+.label {
+  font-size: 28rpx;
+  color: #999;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.amount {
+  font-size: 48rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+/* 账单列表 */
+.bill-list {
+  margin: 20rpx;
+  background: #fff;
+  border-radius: 12rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.02);
+  overflow: hidden;
+}
+
+.bill-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.bill-item:last-child {
+  border-bottom: none;
+}
+
+.left {
+  max-width: 70%;
+}
+
+.name {
+  font-size: 32rpx;
+  color: #333;
+  display: block;
+  margin-bottom: 6rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.time {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.amount {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #ff4f4f;
+}
+
+/* 金额正数样式 */
+.amount.positive {
+  color: #00c853;
+}
+/* 删除按钮样式 */
+.delete-btn {
+  font-size: 24rpx;
+  color: #999;
+  padding: 8rpx 16rpx;
+  margin-left: 20rpx;
+  border-radius: 16rpx;
+  border: 1rpx solid #eee;
+}
+
+/* 右侧金额和删除按钮布局 */
+.right {
+  display: flex;
+  align-items: center;
+}

@@ -1,0 +1,41 @@
+<!-- pages/bill/bill.wxml -->
+<view class="container">
+  <view class="form-section">
+    <form bindsubmit="formSubmit">
+      <input 
+
+  name="name" 
+  placeholder="消费项目" 
+  class="input"
+  value="{{formData.name}}"
+  bindinput="inputChange" 
+  data-field="name"
+/>
+<input 
+  type="digit"
+  name="amount" 
+  placeholder="金额" 
+  class="input"
+  value="{{formData.amount}}"
+  bindinput="inputChange" 
+  data-field="amount"
+/>
+      <picker name="date" mode="date" bindchange="dateChange" value="{{currentDate}}">
+        <view class="date-picker">选择日期：{{currentDate}}</view>
+      </picker>
+      <button form-type="submit" class="submit-btn">添加记录</button>
+    </form>
+  </view>
+
+  <view class="list-section">
+    <block wx:for="{{sortedBills}}" wx:key="date">
+      <view class="bill-item" bindtap="navigateToDetail" data-date="{{item.date}}">
+        <text class="date">{{item.date}}</text>
+        <view class="amount-box">
+          <text>¥{{item.total}}</text>
+          <text class="arrow">›</text>
+        </view>
+      </view>
+    </block>
+  </view>
+</view>

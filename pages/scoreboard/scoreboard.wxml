@@ -1,0 +1,100 @@
+<!-- wxml -->
+<view class="container">
+  <!-- Tab Bar -->
+  <view class="tab-bar">
+    <view 
+      class="tab-item {{activeTab === 'two' ? 'active' : ''}}" 
+      bindtap="switchTab" 
+      data-tab="two"
+    >
+      两队计分
+    </view>
+    <view 
+      class="tab-item {{activeTab === 'multi' ? 'active' : ''}}" 
+      bindtap="switchTab" 
+      data-tab="multi"
+    >
+      多队计分
+    </view>
+  </view>
+
+  <!-- Two Teams Mode -->
+<!-- 两队模式部分 -->
+<view class="content" wx:if="{{activeTab === 'two'}}">
+  <view class="team-container">
+    <view class="team team-left {{scoreLeft > scoreRight ? 'leading' : ''}}">
+      <input class="team-name" value="{{teamLeftName}}" bindinput="updateTeamName" data-team="left" placeholder="团队名称"/>
+      <text class="score">{{scoreLeft}}</text>
+      <view class="btn-group">
+        <button bindtap="decreaseScore" data-team="left" class="btn">-</button>
+        <button bindtap="increaseScore" data-team="left" class="btn">+</button>
+      </view>
+    </view>
+    <view class="vs-divider">VS</view>
+    <view class="team team-right {{scoreRight > scoreLeft ? 'leading' : ''}}">
+      <input class="team-name" value="{{teamRightName}}" bindinput="updateTeamName" data-team="right" placeholder="团队名称"/>
+      <text class="score">{{scoreRight}}</text>
+      <view class="btn-group">
+        <button bindtap="decreaseScore" data-team="right" class="btn">-</button>
+        <button bindtap="increaseScore" data-team="right" class="btn">+</button>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 比分操作按钮 -->
+  <view class="score-actions">
+    <button bindtap="resetScores" class="reset-btn">重置分数</button>
+    <button bindtap="saveScore" class="save-btn">保存比分</button>
+  </view>
+  
+  <!-- 保存的比分记录 -->
+  <view class="saved-scores" >
+    <view class="section-title">比分记录 ({{winLeft}}胜 - {{winRight}}胜)</view>
+    <scroll-view scroll-y class="score-list">
+      <block wx:for="{{savedScores}}" wx:key="index">
+        <view class="score-item">
+          <text>第{{index + 1}}局: {{item.left}} - {{item.right}}</text>
+          <text class="delete-icon" bindtap="removeScore" data-index="{{index}}">×</text>
+        </view>
+      </block>
+    </scroll-view>
+    <button bindtap="clearAllScores" class="clear-btn">清除记录</button>
+  </view>
+</view>
+
+
+  <!-- Multi Teams Mode -->
+  <view class="container">
+  <view class="content" wx:if="{{activeTab === 'multi'}}">
+    <view class="team-cards">
+      <block wx:for="{{teams}}" wx:key="id">
+        <view class="team-card {{item.colorClass || ''}} {{item.rank === 1 ? 'rank-1-bg' : ''}} {{item.rank === 2 ? 'rank-2-bg' : ''}} {{item.rank === 3 ? 'rank-3-bg' : ''}} {{item.tie ? 'tie-highlight' : ''}}">
+          <view wx:if="{{item.rank <= 3}}" class="rank-badge rank-{{item.rank}}">
+            <text>{{item.rank}}</text>
+          </view>
+          <view class="team-name-row">
+            <view class="team-color" style="background-color: {{item.color}}"></view>
+            <input class="team-name" value="{{item.name}}" bindinput="updateMultiTeamName" data-id="{{item.id}}" placeholder="团队名称"/>
+            <view class="delete-btn" bindtap="deleteTeam" data-id="{{item.id}}">×</view>
+          </view>
+          <view class="team-content-row">
+            <text class="score">{{item.score}}分</text>
+            <view class="btn-group">
+              <button bindtap="decreaseMultiScore" data-id="{{item.id}}" class="btn">-</button>
+              <button bindtap="increaseMultiScore" data-id="{{item.id}}" class="btn">+</button>
+            </view>
+          </view>
+        </view>
+      </block>
+    </view>
+
+    <!-- 在重置按钮下方添加概览按钮 -->
+<button bindtap="showRankOverview" class="overview-btn">查看前三名</button>
+
+    <button bindtap="resetAllScores" class="add-team-btn">重置所有分数</button>
+    <button bindtap="addTeam" class="float-btn">+</button>
+  </view>
+</view>
+
+
+</view>

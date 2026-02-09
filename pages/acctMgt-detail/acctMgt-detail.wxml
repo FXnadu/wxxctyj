@@ -1,0 +1,93 @@
+<!--pages/acctMgt-detail/acctMgt-detail.wxml-->
+<view class="detail-page-container">
+  <!-- New wrapper for all content that was previously in scroll-view -->
+  <view class="detail-content-area">
+    <!-- Display Mode -->
+    <block wx:if="{{!isEditMode}}">
+      <!-- 平台名称和状态标题区域 -->
+      <view class="platform-header">
+        <text class="platform-name">{{account.platformName}}</text>
+        <text class="status-badge {{account.status === '使用中' ? 'status-using' : 'status-disabled'}}">
+          {{account.status}}
+        </text>
+      </view>
+      
+      <view class="detail-group">
+        <view class="detail-item">
+          <text class="detail-label">用户名:</text>
+          <text class="detail-value copyable" bindtap="copyText" data-text="{{account.username}}">{{account.username}}</text>
+        </view>
+        <view class="detail-item">
+          <text class="detail-label">密码:</text>
+          <text class="detail-value password-value copyable" bindtap="copyText" data-text="{{account.password}}">{{account.password}}</text>
+        </view>
+        <view class="detail-item" wx:if="{{account.remarks}}">
+          <text class="detail-label">备注:</text>
+          <text class="detail-value pre-wrap">{{account.remarks}}</text>
+        </view>
+        <view class="detail-item" wx:if="{{account.boundInfo}}">
+          <text class="detail-label">绑定信息:</text>
+          <text class="detail-value copyable" bindtap="copyText" data-text="{{account.boundInfo}}">{{account.boundInfo}}</text>
+        </view>
+        <view class="detail-item last-updated">
+          <text class="detail-label">最后更新:</text>
+          <text class="detail-value">{{account.lastUpdated}}</text>
+        </view>
+      </view>
+    </block>
+
+    <!-- Edit Mode -->
+    <block wx:if="{{isEditMode}}">
+      <!-- 编辑模式标题 -->
+      <view class="edit-title">编辑账号信息</view>
+      
+      <view class="form-group-detail">
+        <text class="form-label-detail required">平台名称</text>
+        <input class="form-input-detail" value="{{formData.platformName}}" data-field="platformName" bindinput="handleInputChange" maxlength="50"/>
+      </view>
+      <view class="form-group-detail">
+        <text class="form-label-detail required">用户名/邮箱/手机号</text>
+        <input class="form-input-detail" value="{{formData.username}}" data-field="username" bindinput="handleInputChange" maxlength="100"/>
+      </view>
+      <view class="form-group-detail">
+        <text class="form-label-detail required">密码</text>
+        <view class="password-input-wrapper-detail">
+          <input class="form-input-detail password-input-detail" value="{{formData.password}}" data-field="password" bindinput="handleInputChange" password="{{!editFormShowPassword}}" maxlength="100"/>
+          <image 
+            src="{{editFormShowPassword ? '/icons/eye-open.png' : '/icons/eye-closed.png'}}" 
+            class="password-toggle-icon-detail edit-mode" 
+            bindtap="toggleEditFormShowPassword"
+          />
+        </view>
+      </view>
+      <view class="form-group-detail">
+        <text class="form-label-detail">备注</text>
+        <textarea class="form-textarea-detail" value="{{formData.remarks}}" data-field="remarks" bindinput="handleInputChange" maxlength="200" auto-height/>
+      </view>
+      <view class="form-group-detail">
+        <text class="form-label-detail">绑定信息</text>
+        <input class="form-input-detail" value="{{formData.boundInfo}}" data-field="boundInfo" bindinput="handleInputChange" maxlength="100"/>
+      </view>
+      <view class="form-group-detail">
+        <text class="form-label-detail">使用状态</text>
+        <picker class="form-picker-detail" bindchange="bindStatusChange" value="{{statusIndex}}" range="{{statusOptions}}">
+          <view class="picker-display-detail">
+            {{statusOptions[statusIndex]}}
+            <text class="dropdown-arrow picker-arrow-detail">▼</text>
+          </view>
+        </picker>
+      </view>
+    </block>
+  </view> <!-- End of detail-content-area -->
+
+  <view class="detail-actions">
+    <block wx:if="{{!isEditMode}}">
+      <button class="btn-detail delete-btn" bindtap="confirmDeleteAccount">删除</button>
+      <button class="btn-detail edit-btn" bindtap="toggleEditMode">编辑</button>
+    </block>
+    <block wx:if="{{isEditMode}}">
+      <button class="btn-detail cancel-btn-edit" bindtap="cancelEdit">取消</button>
+      <button class="btn-detail save-btn-edit" bindtap="saveChanges">保存更改</button>
+    </block>
+  </view>
+</view>

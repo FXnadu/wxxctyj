@@ -1,0 +1,50 @@
+<view class="container">
+  <view class="card" style="background: {{event.bgColor}}">
+    <image wx:if="{{event.showImage}}" class="card-image" src="{{event.image}}" mode="aspectFill" style="filter: blur({{blurValue}}rpx)"></image>
+    <view class="card-content">
+      <view class="header">
+        <text class="title">{{event.title}}</text>
+        <text class="date">{{event.date}}</text>
+      </view>
+      
+      <view class="days-info">
+        <text class="days">{{event.daysDisplay}}</text>
+        <text class="detail">{{event.detailDisplay}}</text>
+      </view>
+
+      <view class="info-section" wx:if="{{event.tag !== '无' || event.isTop}}">
+        <block wx:if="{{event.tag !== '无'}}">
+          <view class="info-item">
+            <text class="label">标签</text>
+            <text class="tag">{{event.tag}}</text>
+          </view>
+        </block>
+
+        <view class="info-item" wx:if="{{event.isTop}}">
+          <text class="label">置顶状态</text>
+          <text class="value">已置顶</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作区域 -->
+  <view class="operations-container">
+    <view class="blur-control" wx:if="{{event.showImage}}">
+      <text class="label">背景模糊度</text>
+      <slider min="0" max="20" value="{{blurValue}}" bindchange="handleBlurChange" 
+              activeColor="#7c73e6" backgroundColor="rgba(124,115,230,0.1)" block-color="#a18cd1"/>
+    </view>
+
+    <view class="actions">
+      <button 
+        class="top-btn {{event.isTop ? 'cancel-top' : 'set-top'}}" 
+        bindtap="toggleTopStatus"
+      >
+        {{event.isTop ? '取消置顶' : '置顶此事件'}}
+      </button>
+
+      <button class="delete-btn" bindtap="deleteEvent">删除纪念日</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,109 @@
+/* 精密间距控制系统 */
+.container {
+  padding: 24rpx 32rpx; /* 左右留白大于上下 */
+  background: #fff;
+  border-radius: 24rpx;
+  margin: 20rpx;
+  box-shadow: 0 4rpx 24rpx rgba(0, 0, 0, 0.03);
+}
+
+/* 表单项目 - 紧凑垂直布局 */
+.form-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 0; /* 比原方案减少8rpx */
+  min-height: 96rpx; /* 确保触摸区域 */
+  position: relative;
+}
+
+/* 智能分隔线（更细更短） */
+.form-item:not(:last-child)::after {
+  left: 180rpx; /* 与标签对齐 */
+  right: 16rpx; /* 不贴边 */
+  height: 0.5rpx; /* 极细线 */
+  background: linear-gradient(to right, #eee 0%, #eee 50%, transparent 100%);
+}
+
+/* 标签优化 */
+.label {
+  width: 180rpx;
+  font-size: 28rpx; /* 略小更精致 */
+  color: #595959;
+  padding-right: 12rpx;
+}
+
+
+input, .picker {
+  padding: 16rpx 0; 
+  min-height: auto; 
+  line-height: 1.4; 
+}
+
+
+.picker {
+  padding: 16rpx 40rpx 16rpx 12rpx; /* 左右不对称留白 */
+}
+
+
+.upload-area {
+  margin-top: 12rpx; /* 原16rpx */
+}
+
+/* 按钮尺寸微调 */
+button[type="default"][size="mini"] {
+  height: 64rpx; /* 原72rpx */
+  margin-top: 8rpx;
+}
+
+/* 图片预览卡片效果 */
+image {
+  width: 160rpx !important;
+  height: 160rpx !important;
+  border-radius: 16rpx;
+  background: #f8f8f8;
+  border: 1rpx solid rgba(0, 0, 0, 0.05);
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.03);
+  margin-top: 20rpx;
+}
+/* 高级按钮设计 */
+.submit-btn {
+  width: 100%;
+  height: 96rpx;
+  background: linear-gradient(135deg, #07c160 0%, #05a854 100%);
+  color: white;
+  border-radius: 16rpx;
+  font-size: 34rpx;
+  font-weight: 500;
+  margin-top: 48rpx;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 24rpx rgba(7, 193, 96, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+/* 按钮悬浮效果（小程序用active代替hover） */
+.submit-btn:active {
+  opacity: 0.9;
+  transform: translateY(2rpx);
+}
+.submit-btn::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.3) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: rotate(30deg);
+  transition: all 0.8s ease;
+}
+.submit-btn:active::after {
+  left: 100%;
+}

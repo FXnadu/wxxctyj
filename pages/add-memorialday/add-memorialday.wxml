@@ -1,0 +1,69 @@
+<!-- add-memorialday.wxml -->
+<view class="container">
+  <view class="preview-section">
+    <view class="event-card {{selectedBgColor}}">
+      <image class="card-image" src="{{image}}" mode="aspectFill"></image>
+      <view class="card-content">
+        <text class="card-title">{{title || '未命名纪念日'}}</text>
+        <text class="card-date">{{date || '未选择日期'}}</text>
+        <text class="card-tag" wx:if="{{tag && tag !== '无'}}">{{tag}}</text>
+      </view>
+      <view class="card-count">
+        <text class="days-count">{{previewData.daysDisplay || '0天'}}</text>
+        <text class="detail-count">{{previewData.detailDisplay || '请选择日期和标签类型'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="form-section">
+    <view class="form-group">
+      <text class="label">名称</text>
+      <input class="input" placeholder="请输入纪念日名称" value="{{title}}" data-field="title" bindinput="handleInput"/>
+    </view>
+
+    <view class="form-group">
+      <text class="label">日期</text>
+      <picker mode="date" value="{{date}}" bindchange="handleDateChange">
+        <view class="picker">
+          {{date || '请选择日期'}}
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-group">
+      <text class="label">标签</text>
+      <picker mode="selector" range="{{tags}}" bindchange="handleTagChange">
+        <view class="picker">
+          {{tag || '请选择标签'}}
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-group">
+      <text class="label">置顶</text>
+      <switch checked="{{isTop}}" bindchange="handleTopSwitch" color="#a18cd1"/>
+    </view>
+
+    <view class="form-group">
+      <text class="label">背景样式</text>
+      <view class="color-list">
+        <view 
+          wx:for="{{bgColors}}" 
+          wx:key="index"
+          class="color-item event-card {{item}} {{selectedBgColor === item ? 'selected' : ''}}"
+          data-color="{{item}}"
+          bindtap="handleBgColorSelect"
+        ></view>
+      </view>
+    </view>
+
+    <view class="form-group">
+      <text class="label">封面图片</text>
+      <view class="image-picker" bindtap="chooseImage">
+        <image src="{{image}}" mode="aspectFill"></image>
+      </view>
+    </view>
+  </view>
+
+  <button class="save-btn" bindtap="saveEvent">保存</button>
+</view>

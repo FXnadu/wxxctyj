@@ -1,0 +1,47 @@
+<!--pages/acctMgt-add/acctMgt-add.wxml-->
+<view class="container add-page-container">
+  <view scroll-y class="form-scroll-view">
+    <view class="form-group">
+      <text class="form-label required">平台名称</text>
+      <input class="form-input" placeholder="例如：B站、腾讯视频" value="{{formData.platformName}}" data-field="platformName" bindinput="handleInputChange" maxlength="50"/>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label required">用户名/邮箱/手机号</text>
+      <input class="form-input" placeholder="请输入登录账号" value="{{formData.username}}" data-field="username" bindinput="handleInputChange" maxlength="100"/>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label required">密码</text>
+      <view class="password-input-wrapper">
+        <input class="form-input password-input" placeholder="请输入密码" value="{{formData.password}}" data-field="password" bindinput="handleInputChange" password="{{!showPassword}}" maxlength="100"/>
+        <image src="{{showPassword ? '/icons/eye-open.png' : '/icons/eye-closed.png'}}" class="password-toggle-icon" bindtap="toggleShowPassword"/>
+      </view>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">备注</text>
+      <textarea class="form-textarea" placeholder="选填，例如：此账号用途、会员到期日等" value="{{formData.remarks}}" data-field="remarks" bindinput="handleInputChange" maxlength="200" auto-height/>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">绑定信息</text>
+      <input class="form-input" placeholder="选填，绑定的手机或邮箱，方便找回" value="{{formData.boundInfo}}" data-field="boundInfo" bindinput="handleInputChange" maxlength="100"/>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">使用状态</text>
+      <picker class="form-picker" bindchange="bindStatusChange" value="{{statusIndex}}" range="{{statusOptions}}">
+        <view class="picker-display">
+          {{statusOptions[statusIndex]}}
+          <text class="dropdown-arrow picker-arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="form-actions">
+    <button class="btn cancel-btn" bindtap="cancelAdd">取消</button>
+    <button class="btn save-btn" bindtap="saveAccount">保存账号</button>
+  </view>
+</view>

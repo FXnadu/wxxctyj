@@ -1,0 +1,187 @@
+/* add-memorialday.wxss */
+.container {
+  padding: 30rpx;
+  background: #f8f8f8;
+  min-height: 100vh;
+}
+
+.preview-section {
+  margin-bottom: 40rpx;
+}
+
+/* 复用主页面的卡片样式 */
+.event-card {
+  display: flex;
+  border-radius: 24rpx;
+  margin-bottom: 24rpx;
+  padding: 24rpx;
+  min-height: 70rpx;
+  align-items: center;
+  box-shadow: 0 6rpx 18rpx rgba(0,0,0,0.08);
+  position: relative;
+  transition: all 0.3s ease;
+  background: white;
+  border-left: 8rpx solid transparent;
+}
+
+/* 12种卡片配色方案 */
+.event-card.style-1 { background: #F8F3FF; border-left-color: #D6C2FF; }
+.event-card.style-2 { background: #F0F7FF; border-left-color: #A8D1FF; }
+.event-card.style-3 { background: #F0FFF4; border-left-color: #A8E6A8; }
+.event-card.style-4 { background: #FFF7F0; border-left-color: #FFD4A8; }
+.event-card.style-5 { background: #FFF0F0; border-left-color: #FFB3B3; }
+.event-card.style-6 { background: #FFF0F8; border-left-color: #FFB3E6; }
+.event-card.style-7 { background: #F0FFFF; border-left-color: #A8FFFF; }
+.event-card.style-8 { background: #F5F0FF; border-left-color: #D1A8FF; }
+.event-card.style-9 { background: #FFF8F0; border-left-color: #FFE0A8; }
+.event-card.style-10 { background: #F0FFF0; border-left-color: #C8FFA8; }
+.event-card.style-11 { background: #F0F8FF; border-left-color: #A8D8FF; }
+.event-card.style-12 { background: #FFF0F5; border-left-color: #FFB3D1; }
+
+.card-image {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 16rpx;
+  margin-right: 24rpx;
+  flex-shrink: 0;
+  object-fit: cover;
+  box-shadow: 0 4rpx 8rpx rgba(0,0,0,0.1);
+}
+
+.card-content {
+  flex: 1;
+}
+
+.card-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #303030;
+  margin-bottom: 8rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-date {
+  font-size: 26rpx;
+  color: #919192;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.card-tag {
+  font-size: 24rpx;
+  color: #a18cd1;
+  background: rgba(161,140,209,0.1);
+  padding: 4rpx 12rpx;
+  border-radius: 10rpx;
+  display: inline-block;
+}
+
+.card-count {
+  min-width: 140rpx;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.days-count {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #7c73e6;
+  margin-bottom: 4rpx;
+  line-height: 1.2;
+}
+
+.detail-count {
+  font-size: 24rpx;
+  color: #a18cd1;
+  line-height: 1.2;
+}
+
+.form-section {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 20rpx;
+  margin-bottom: 40rpx;
+}
+
+.form-group {
+  background: #fff;
+  padding: 20rpx 30rpx;
+  margin-bottom: 20rpx;
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.form-group:last-child {
+  border-bottom: none;
+}
+
+.label {
+  font-size: 28rpx;
+  color: #333;
+  min-width: 140rpx;
+}
+
+.input {
+  flex: 1;
+  font-size: 28rpx;
+  text-align: right;
+}
+
+.picker {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.color-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+}
+
+.color-item {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 12rpx;
+  border: 2rpx solid transparent;
+  transition: all 0.3s;
+  padding: 0;
+  margin: 0;
+}
+
+.color-item.selected {
+  border-color: #7c73e6;
+  transform: scale(1.1);
+}
+
+.image-picker {
+  width: 200rpx;
+  height: 200rpx;
+  background: #f0f0f0;
+  border-radius: 12rpx;
+  overflow: hidden;
+}
+
+.image-picker image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.save-btn {
+  margin-top: 60rpx;
+  background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+  color: #fff;
+  border: none;
+  border-radius: 12rpx;
+  font-size: 32rpx;
+  padding: 20rpx 0;
+  width: 100%;
+  box-shadow: 0 8rpx 24rpx rgba(161,140,209,0.4);
+}

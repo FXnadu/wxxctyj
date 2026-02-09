@@ -1,0 +1,393 @@
+/* pages/acctMgt/acctMgt.wxss */
+.container {
+  background-color: #f5f7fa;
+  min-height: 100vh;
+  padding: 20rpx 24rpx 100rpx;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+}
+
+/* 统一宽度的顶部搜索区 */
+.top-bar {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24rpx;
+  width: 100%;
+}
+
+.search-bar {
+  width: 100%; /* 与看板和卡片同宽 */
+  height: 80rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  padding: 0 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.05);
+}
+
+.search-icon {
+  margin-right: 16rpx;
+  color: #a0a4ae;
+}
+
+.search-bar input {
+  flex: 1;
+  height: 100%;
+  font-size: 28rpx;
+  color: #333;
+}
+
+/* 统一宽度的集成看板 */
+.dashboard {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* 优化状态筛选标签布局 */
+.control-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.status-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  flex: 1;
+}
+
+.filter-tab {
+  padding: 10rpx 20rpx; /* 减少内边距 */
+  border-radius: 40rpx;
+  font-size: 26rpx;
+  background: #f0f2f5;
+  color: #606266;
+  transition: all 0.3s;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+}
+
+.filter-label {
+  margin-right: 4rpx; /* 标签与数字间距 */
+}
+
+.filter-count {
+  font-weight: 500;
+}
+
+.filter-tab.active {
+  background: linear-gradient(135deg, #07c160, #05a854);
+  color: white;
+  font-weight: 500;
+  box-shadow: 0 4rpx 8rpx rgba(7, 193, 96, 0.2);
+}
+
+.filter-tab.active .filter-count {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.sort-controls {
+  display: flex;
+  align-items: center;
+  background: #f8f9fa;
+  border-radius: 12rpx;
+  padding: 0 16rpx;
+  height: 60rpx;
+  width: 100%;
+}
+
+.sort-label {
+  font-size: 26rpx;
+  color: #909399;
+  margin-right: 12rpx;
+  flex-shrink: 0;
+}
+
+.sort-options .picker {
+  min-width: 200rpx;
+  font-size: 26rpx;
+  color: #07c160;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.dropdown-arrow {
+  font-size: 22rpx;
+  margin-left: 8rpx;
+  color: #a0a4ae;
+}
+
+/* 账户卡片列表 */
+.account-list-scroll {
+  height: calc(100vh - 320rpx);
+}
+
+.platform-group {
+  margin-bottom: 24rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 6rpx 24rpx rgba(0, 0, 0, 0.06);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.platform-header {
+  background: #fff;
+  padding: 28rpx 32rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1rpx solid #f0f2f5;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.platform-name-wrapper {
+  display: flex;
+  align-items: center;
+  max-width: 80%;
+}
+
+.platform-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1a1a1a;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.platform-count {
+  font-size: 26rpx;
+  color: #909399;
+  margin-left: 12rpx;
+  flex-shrink: 0;
+}
+
+.expand-arrow {
+  width: 36rpx;
+  height: 36rpx;
+  transition: transform 0.3s;
+}
+
+.accounts-container {
+  background: #fafbfc;
+  overflow: hidden;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.account-card {
+  background: #fff;
+  padding: 32rpx;
+  border-radius: 16rpx;
+  margin: 16rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+  transition: all 0.3s;
+  width: calc(100% - 32rpx);
+  box-sizing: border-box;
+}
+
+/* 关键优化：解决复制按钮与状态标签冲突 */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start; /* 顶部对齐 */
+  margin-bottom: 24rpx;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.username-line {
+  display: flex;
+  align-items: center;
+  max-width: 70%;
+  flex-wrap: wrap;
+  margin-bottom: 8rpx; /* 添加间距 */
+}
+
+.account-username {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #333;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 300rpx;
+  margin-right: 12rpx; /* 与复制按钮间距 */
+}
+
+.account-status-badge {
+  font-size: 24rpx;
+  padding: 6rpx 18rpx;
+  border-radius: 40rpx;
+  font-weight: 500;
+  flex-shrink: 0;
+  align-self: flex-start; /* 顶部对齐 */
+  margin-top: 4rpx; /* 微调位置 */
+}
+
+.status-using {
+  background: rgba(7, 193, 96, 0.12);
+  color: #07c160;
+}
+
+.status-disabled {
+  background: rgba(155, 159, 170, 0.12);
+  color: #9ba3aa;
+}
+
+/* 统一复制按钮样式 */
+.copy-btn {
+  background: #f0f2f5 !important;
+  color: #606266 !important;
+  border: none;
+  border-radius: 40rpx;
+  padding: 0 20rpx;
+  height: 50rpx;
+  line-height: 50rpx;
+  font-size: 24rpx;
+  flex-shrink: 0;
+  margin: 0 4rpx; /* 统一间距 */
+}
+
+.card-row {
+  display: flex;
+  margin-bottom: 20rpx;
+  align-items: center;
+  width: 100%;
+}
+
+.label {
+  width: 120rpx;
+  color: #909399;
+  font-size: 26rpx;
+  flex-shrink: 0;
+}
+
+.value {
+  flex: 1;
+  min-width: 300rpx;
+  color: #333;
+  font-size: 28rpx;
+  word-break: break-all;
+}
+
+.password-field {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.password-text {
+  flex: 1;
+  min-width: 200rpx;
+  margin-right: 16rpx;
+  letter-spacing: 2rpx;
+}
+
+.password-toggle-icon {
+  width: 40rpx;
+  height: 40rpx;
+  margin-right: 20rpx;
+  opacity: 0.7;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 0;
+  text-align: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.empty-icon {
+  width: 160rpx;
+  height: 160rpx;
+  opacity: 0.3;
+  margin-bottom: 30rpx;
+}
+
+.empty-state text {
+  display: block;
+  font-size: 28rpx;
+  color: #909399;
+  line-height: 1.8;
+}
+
+
+/* 动画效果 */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.account-card {
+  animation: fadeIn 0.4s ease forwards;
+}
+
+/* 浮动添加按钮 - 长方形圆角版 */
+.floating-add-button {
+  position: fixed;
+  right: 40rpx;
+  bottom: 80rpx;
+  width: 120rpx !important;
+  height: 80rpx;
+  border-radius: 25rpx;
+  background: linear-gradient(135deg, #07c160, #05a854);
+  box-shadow: 0 8rpx 30rpx rgba(7, 193, 96, 0.4);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  border: none;
+  padding: 0 24rpx;
+  margin: 0;
+  line-height: 1;
+  transition: all 0.3s;
+  box-sizing: border-box;
+  opacity: 1;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.floating-add-button::after {
+  display: none;
+}
+
+
+.floating-add-button text {
+  color: white;
+  font-size: 28rpx;
+  font-weight: 500;
+}
+
+/* 滚动时半透明效果 */
+.floating-add-button.scrolling {
+  opacity: 0.6;
+  transition: opacity 0.3s ease;
+}
+
+/* 点击效果 */
+.floating-add-button:active {
+  transform: scale(0.95);
+}
+

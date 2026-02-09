@@ -1,0 +1,27 @@
+<!-- 顶部导航栏 -->
+<view class="nav-bar">
+  <!-- <view class="back-btn" bindtap="goBack">‹</view> -->
+  <text class="title">{{selectedDate}} 账单详情</text>
+</view>
+
+<!-- 金额统计 -->
+<view class="total-box">
+  <text class="label">总支出</text>
+  <text class="amount">¥{{totalAmount}}</text>
+</view>
+
+<!-- 账单列表 -->
+<view class="bill-list">
+  <block wx:for="{{dailyBills}}" wx:key="id">
+    <view class="bill-item">
+      <view class="left">
+        <text class="name">{{item.name}}</text>
+        <text class="time">{{item.id | formatTime}}</text>
+      </view>
+      <view class="right">
+        <text class="amount">¥{{item.amount}}</text>
+        <text class="delete-btn" bindtap="deleteBill" data-id="{{item.id}}">删除</text>
+      </view>
+    </view>
+  </block>
+</view>

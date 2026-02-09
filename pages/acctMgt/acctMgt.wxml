@@ -1,0 +1,102 @@
+<!-- pages/acctMgt/acctMgt.wxml -->
+<view class="container">
+  <!-- 1. 统一宽度的顶部搜索区 -->
+  <view class="top-bar">
+    <view class="search-bar">
+      <icon type="search" size="18" class="search-icon"></icon>
+      <input placeholder="搜索平台名称或备注" bindinput="onSearchInput" value="{{searchKeyword}}" />
+    </view>
+  </view>
+
+  <!-- 2. 统一宽度的集成看板 -->
+  <view class="dashboard">
+    <!-- 优化后的状态筛选 -->
+    <view class="control-row">
+      <view class="status-filters">
+        <view class="filter-tab {{activeFilter === 'all' ? 'active' : ''}}" data-filter="all" bindtap="onFilterChange">
+          <text class="filter-label">全部</text>
+          <text class="filter-count">({{totalCount}})</text>
+        </view>
+        <view class="filter-tab {{activeFilter === 'using' ? 'active' : ''}}" data-filter="using" bindtap="onFilterChange">
+          <text class="filter-label">使用中</text>
+          <text class="filter-count">({{usingCount}})</text>
+        </view>
+        <view class="filter-tab {{activeFilter === 'disabled' ? 'active' : ''}}" data-filter="disabled" bindtap="onFilterChange">
+          <text class="filter-label">已停用</text>
+          <text class="filter-count">({{disabledCount}})</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 排序控制 -->
+    <view class="control-row">
+      <view class="sort-controls">
+        <text class="sort-label">排序：</text>
+        <view class="sort-options">
+          <picker bindchange="onSortChange" value="{{sortKey}}" range="{{sortOptions}}" range-key="text">
+            <view class="picker">
+              {{currentSortText}} <text class="dropdown-arrow">▼</text>
+            </view>
+          </picker>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 3. 账户卡片列表 -->
+  <scroll-view scroll-y="true" class="account-list-scroll">
+    <block wx:if="{{groupedAccounts.length > 0}}">
+      <view wx:for="{{groupedAccounts}}" wx:for-item="platformGroup" wx:key="platformName" class="platform-group">
+        <view class="platform-header" bindtap="togglePlatform" data-platformname="{{platformGroup.platformName}}">
+          <view class="platform-name-wrapper">
+            <text class="platform-name">{{platformGroup.platformName}}</text>
+            <text class="platform-count">({{platformGroup.accounts.length}})</text>
+          </view>
+          <image src="{{platformGroup.expanded ? '/icons/arrow-up.png' : '/icons/arrow-down.png'}}" class="expand-arrow"/>
+        </view>
+        <view class="accounts-container {{platformGroup.expanded ? 'expanded' : 'collapsed'}}">
+          <block wx:if="{{platformGroup.expanded}}">
+            <view wx:for="{{platformGroup.accounts}}" wx:for-item="account" wx:key="id" class="account-card" bindtap="navigateToDetail" data-id="{{account.id}}">
+              <!-- 优化后的卡片顶部布局 -->
+              <view class="card-header">
+                <view class="username-line">
+                  <text class="account-username">{{account.username}}</text>
+                  <!-- <button size="mini" class="copy-btn copy-btn-username" catchtap="copyText" data-text="{{account.username}}">复制</button> -->
+                </view>
+                <text class="account-status-badge {{account.status === '使用中' ? 'status-using' : 'status-disabled'}}">{{account.status}}</text>
+              </view>
+
+              <view class="card-row">
+                <text class="label">密码:</text>
+                <view class="password-field">
+                  <text class="value password-text">{{account.showPassword ? account.password : '••••••••'}}</text>
+                  <image src="{{account.showPassword ? '/icons/eye-open.png' : '/icons/eye-closed.png'}}" class="password-toggle-icon" catchtap="togglePassword" data-platformname="{{platformGroup.platformName}}" data-accountid="{{account.id}}"/>
+                  <!-- <button size="mini" class="copy-btn copy-btn-password" catchtap="copyText" data-text="{{account.password}}">复制</button> -->
+                </view>
+              </view>
+              <view class="card-row" wx:if="{{account.remarks}}">
+                <text class="label">备注:</text>
+                <text class="value">{{account.remarks}}</text>
+              </view>
+              <view class="card-row subtle-info">
+                <text class="label">更新日期:</text>
+                <text class="value">{{account.lastUpdated}}</text>
+              </view>
+            </view>
+          </block>
+        </view>
+      </view>
+    </block>
+    <view wx:else class="empty-state">
+      <image src="/icons/empty-box.png" class="empty-icon"/>
+      <text>暂无账号信息</text>
+      <text wx:if="{{searchKeyword}}">尝试调整搜索关键词或筛选条件</text>
+      <text wx:else>点击右下角按钮添加账号</text>
+    </view>
+  </scroll-view>
+
+  <!-- 4. 浮动添加按钮 -->
+  <button class="floating-add-button" bindtap="navigateToAddAccount">
+    <text>添加</text>
+  </button>
+</view>

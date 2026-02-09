@@ -1,0 +1,543 @@
+
+/* 中间VS标识 */
+.vs-divider {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #FFD700;
+  color: #333;
+  padding: 8rpx 24rpx;
+  border-radius: 100rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  z-index: 2;
+  box-shadow: 0 4rpx 8rpx rgba(0,0,0,0.1);
+}
+
+/* 选项卡样式优化 */
+.tab-bar {
+  display: flex;
+  margin-bottom: 30rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.08);
+  background-color: #fff;
+}
+
+/* 全局样式 */
+.container {
+  padding: 20rpx;
+  background-color: #f8f9fa;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 24rpx;
+  font-size: 32rpx;
+  color: #666;
+  transition: all 0.3s;
+}
+
+.tab-item.active {
+  background-color: #FFD700;
+  color: #333;
+  font-weight: 600;
+}
+
+/* 两队模式容器 */
+.team-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  padding: 30rpx;
+  background-color: #fff;
+  border-radius: 24rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0,0,0,0.08);
+  position: relative;
+  width: calc(100% - 60rpx);
+  margin: 0 auto;
+  box-sizing: border-box;
+  gap: 10rpx;
+}
+
+/* 领先的高亮动画 */
+.team-left.leading {
+  animation: gentlePulseLeft 2s infinite ease-in-out;
+}
+
+.team-right.leading {
+  animation: gentlePulseRight 2s infinite ease-in-out;
+}
+
+@keyframes gentlePulseLeft {
+  0%, 100% {
+    box-shadow: -4rpx 0 0 3rpx rgba(255, 180, 180, 0.5), 
+                0 2rpx 10rpx rgba(0,0,0,0.1);
+  }
+  50% {
+    box-shadow: -6rpx 0 0 4rpx rgba(255, 150, 150, 0.7), 
+                0 4rpx 15rpx rgba(0,0,0,0.15);
+  }
+}
+
+@keyframes gentlePulseRight {
+  0%, 100% {
+    box-shadow: 4rpx 0 0 3rpx rgba(180, 180, 255, 0.5), 
+                0 2rpx 10rpx rgba(0,0,0,0.1);
+  }
+  50% {
+    box-shadow: 6rpx 0 0 4rpx rgba(150, 150, 255, 0.7), 
+                0 4rpx 15rpx rgba(0,0,0,0.15);
+  }
+}
+
+/* 单个队伍样式 */
+.team {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30rpx;
+  min-height: 400rpx;
+  position: relative;
+
+}
+
+.team .score {
+  font-size: 120rpx !important; /* 增大分数字体 */
+  margin: 20rpx 0 40rpx 0 !important; /* 增加下方间距 */
+}
+
+.team-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.score {
+  font-size: 96rpx;
+  font-weight: 700;
+  color: #1a73e8;
+  margin: 30rpx 0;
+  text-align: center;
+  font-family: 'Arial', sans-serif;
+  min-width: 120rpx;
+}
+
+.btn-group {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 240rpx;
+  /* margin-top: auto;
+  margin-top: auto !important; */
+  margin-bottom: 20rpx !important; /* 增加底部间距 */
+}
+
+/* 新增重置按钮样式 */
+.reset-btn {
+  display: block;
+  width: 80%;
+  margin: 40rpx auto 0;
+  padding: 20rpx;
+  background: linear-gradient(135deg, #f44336 0%, #e57373 100%);
+  color: white;
+  font-size: 36rpx;
+  font-weight: 600;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.15);
+  border: none;
+  text-align: center;
+  transition: all 0.3s;
+}
+
+.reset-btn:active {
+  transform: scale(0.98);
+  box-shadow: 0 2rpx 6rpx rgba(0,0,0,0.15);
+}
+
+/* 保持之前对分数和按钮的修改 */
+.team .score {
+  font-size: 120rpx !important;
+  margin: 20rpx 0 20rpx 0 !important;
+}
+
+.team .btn-group {
+  margin-top: auto !important;
+  margin-bottom: 20rpx !important;
+}
+
+.team {
+  min-height: 380rpx !important;
+}
+
+
+.btn {
+  width: 80rpx !important;
+  height: 80rpx !important;
+  min-width: 0 !important;
+  border-radius: 50% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  line-height: 80rpx !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: none !important;
+  background-clip: border-box !important;
+  box-sizing: border-box !important;
+  font-size: 40rpx;
+  font-weight: bold;
+  color: white;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.15);
+  transition: all 0.2s;
+}
+
+.btn:first-child {
+  background-color: #ff7043;
+}
+
+.btn:last-child {
+  background-color: #4caf50;
+}
+
+.btn:active {
+  transform: scale(0.95);
+  box-shadow: 0 2rpx 6rpx rgba(0,0,0,0.15);
+}
+
+.team-left {
+  background-color: #fff6f8;
+  border-top-left-radius: 20rpx;
+  border-bottom-left-radius: 20rpx;
+}
+
+.team-right {
+  background-color: #f0f7ff;
+  border-top-right-radius: 20rpx;
+  border-bottom-right-radius: 20rpx;
+}
+
+/* 比分操作按钮容器 */
+.score-actions {
+  display: flex;
+  justify-content: space-between;
+  width: 90%;
+  margin: 40rpx auto 0;
+  gap: 20rpx;
+}
+
+/* 保存按钮样式 */
+.save-btn {
+  display: block;
+  width: 80%;
+  margin: 40rpx auto 0;
+  padding: 20rpx;
+  background: linear-gradient(135deg, #f44336 0%, #e57373 100%);
+  color: white;
+  font-size: 36rpx;
+  font-weight: 600;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.15);
+  border: none;
+  text-align: center;
+  transition: all 0.3s;
+  flex: 1;
+}
+
+/* 重置按钮样式 */
+.reset-btn {
+  flex: 1;
+  background: linear-gradient(135deg, #f44336 0%, #e57373 100%);
+  color: white;
+  font-size: 36rpx;
+  font-weight: 600;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.15);
+  border: none;
+  padding: 20rpx;
+}
+
+.clear-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #607D8B 0%, #90A4AE 100%);
+  color: white;
+  font-size: 32rpx;
+  font-weight: 600;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.15);
+  border: none;
+  margin-top: 20rpx;
+}
+
+/* 保存的比分记录区域 */
+.saved-scores {
+  margin-top: 40rpx;
+  padding: 30rpx;
+  background-color: #fff;
+  border-radius: 24rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0,0,0,0.08);
+  width: 85%;
+  margin: 40rpx auto 0;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 30rpx;
+}
+
+.score-list {
+  max-height: 400rpx;
+  margin-bottom: 30rpx;
+}
+
+.score-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx;
+  border-bottom: 1rpx solid #eee;
+  font-size: 32rpx;
+}
+
+.delete-icon {
+  font-size: 40rpx;
+  color: #f44336;
+  font-weight: bold;
+  padding: 0 20rpx;
+}
+
+
+
+/* 保持之前的分数和按钮样式 */
+.team .score {
+  font-size: 120rpx !important;
+  margin: 20rpx 0 40rpx 0 !important;
+}
+
+.team .btn-group {
+  margin-top: auto !important;
+  margin-bottom: 20rpx !important;
+}
+
+.team {
+  min-height: 480rpx !important;
+}
+
+
+/* 多队模式样式 ------------------------------------------  */
+.team-cards {
+  margin-top: 40rpx;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24rpx;
+  width: 100%;
+  padding-left: 40rpx;
+  box-sizing: border-box;
+}
+
+.team-card {
+  display: flex;
+  flex-direction: column;
+  padding: 24rpx 30rpx;
+  background-color: #fff;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.08);
+  width: 100%;
+  box-sizing: border-box;
+  position: relative;
+}
+
+/* 背景色类 */
+.team-card.color-1 {
+  background: linear-gradient(135deg, #4CAF50 0%, #81C784 100%);
+}
+.team-card.color-2 {
+  background: linear-gradient(135deg, #F44336 0%, #E57373 100%);
+}
+.team-card.color-3 {
+  background: linear-gradient(135deg, #2196F3 0%, #64B5F6 100%);
+}
+.team-card.color-4 {
+  background: linear-gradient(135deg, #FFC107 0%, #FFD54F 100%);
+}
+.team-card.color-5 {
+  background: linear-gradient(135deg, #9C27B0 0%, #BA68C8 100%);
+}
+.team-card.color-6 {
+  background: linear-gradient(135deg, #607D8B 0%, #90A4AE 100%);
+}
+.team-card.color-7 {
+  background: linear-gradient(135deg, #fafafa 0%, #ffffff 100%);
+}
+
+/* 深色背景文字样式 */
+.team-card.color-1 .team-name,
+.team-card.color-1 .score,
+.team-card.color-2 .team-name,
+.team-card.color-2 .score,
+.team-card.color-3 .team-name,
+.team-card.color-3 .score,
+.team-card.color-4 .team-name,
+.team-card.color-4 .score,
+.team-card.color-5 .team-name,
+.team-card.color-5 .score,
+.team-card.color-6 .team-name,
+.team-card.color-6 .score {
+  color: #fff;
+  text-shadow: 0 2rpx 4rpx rgba(0,0,0,0.2);
+}
+
+.rank-badge {
+  position: absolute;
+  left: -40rpx;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  font-size: 28rpx;
+  box-shadow: 0 4rpx 8rpx rgba(0,0,0,0.2);
+  z-index: 10;
+  background-clip: padding-box;
+}
+
+.rank-1 {
+  background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+}
+.rank-2 {
+  background: linear-gradient(135deg, #C0C0C0 0%, #A9A9A9 100%);
+}
+.rank-3 {
+  background: linear-gradient(135deg, #CD7F32 0%, #A0522D 100%);
+}
+
+.team-name-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.team-color {
+  width: 32rpx;
+  height: 32rpx;
+  border-radius: 50%;
+  margin-right: 12rpx;
+  align-self: center;
+  flex-shrink: 0;
+}
+
+.team-name {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #333;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.4;
+  padding-top: 2rpx;
+  margin: 0;
+}
+
+.team-content-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.score {
+  font-size: 40rpx;
+  color: #1a73e8;
+  font-weight: 700;
+}
+
+.btn-group {
+  margin-top: 0;
+}
+
+.btn {
+  width: 80rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  font-size: 36rpx;
+}
+
+.add-team-btn {
+  margin-top: 20px;
+  width: 80%;
+  color: white;
+  font-weight: 600;
+  border-radius: 20rpx;
+  background: linear-gradient(135deg, #4CAF50 0%, #81C784 100%);
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.15);
+  transition: all 0.3s;
+  border: none;
+}
+
+.float-btn {
+  width: 100rpx !important;
+  height: 100rpx !important;
+  min-width: 0 !important;
+  border-radius: 50% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  line-height: 100rpx !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: none !important;
+  background-clip: border-box !important;
+  box-sizing: border-box !important;
+  position: fixed;
+  right: 40rpx;
+  bottom: 120rpx;
+  background: linear-gradient(135deg, #4CAF50 0%, #81C784 100%);
+  color: white;
+  font-size: 50rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0,0,0,0.3);
+  z-index: 100;
+  transition: all 0.2s;
+}
+
+.delete-btn {
+  margin-left: 10px;
+  color: #f44336;
+  font-size: 20px;
+  font-weight: bold;
+  padding: 0 10px;
+}
+
+/* 概览按钮样式 */
+.overview-btn {
+  margin-top: 20px;
+  width: 80%;
+  color: white;
+  font-weight: 600;
+  border-radius: 20rpx;
+  background: linear-gradient(135deg, #da5e49 0%, #e98b10 100%);
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.15);
+  transition: all 0.3s;
+  border: none;
+  height: 80rpx;
+  line-height: 80rpx; /* 确保和height一致 */
+  font-size: 36rpx;
+  padding: 0; /* 清除默认padding */
+  display: flex;
+  align-items: center; /* 垂直居中 */
+  justify-content: center; /* 水平居中 */
+}
+
+
